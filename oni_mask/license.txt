@@ -1,0 +1,11 @@
+Model Information:
+* title:	Oni Mask
+* source:	https://sketchfab.com/3d-models/oni-mask-bcecd1f41e4e408a83a9128015e2ea47
+* author:	flioink (https://sketchfab.com/flioink)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Oni Mask" (https://sketchfab.com/3d-models/oni-mask-bcecd1f41e4e408a83a9128015e2ea47) by flioink (https://sketchfab.com/flioink) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

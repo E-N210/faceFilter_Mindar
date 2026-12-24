@@ -1,0 +1,242 @@
+
+<html>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-face-aframe.prod.js"></script>
+
+    <style>
+      .a-enter-vr {
+        display: none;
+      }
+
+      .fullscreen{
+        display: none;
+      }
+
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+
+      a-scene {
+        width: 100vw;
+        height: 100vh;
+        position: fixed;
+        top: 0;
+        left: 0;
+      }
+
+      #interface{
+        position: absolute;
+        left: 0%; top: 0%;
+        width: 100vw; height: 95vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center ;
+        justify-content: flex-end;
+        z-index: 10;
+      }
+
+  button{
+
+    z-index: 10;
+    border: solid 2px rgba(255, 255, 255, 0);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-size: 20px;
+    font-weight: 900;
+    padding-left: 30px;
+    padding-right: 30px;
+    padding-top: 15px;
+    padding-bottom: 15px;
+    border-radius: 25px;
+    color: white;
+    background: #253352;
+    cursor: pointer;
+    transition-duration: 0.6s;
+    width: min-content;
+}
+
+button.selected{
+
+    background:  hsl(243, 100%, 68%);
+
+    font-weight: 900;
+    border: solid 2px white;
+}
+
+
+      #buttonContainer{
+        display: flex;
+        flex-direction: row;
+        gap:20px
+      }
+
+    </style>
+  </head>
+  <body>
+
+    <div id="interface">
+
+      <div id="buttonContainer">
+
+          <button id="cowboyBtn" class="selected">cowboy</button>
+
+          <button id="subBtn" class="unselected">sub</button>
+
+          <button id="oniBtn"class="unselected">Oni</button>
+
+
+
+
+      </div>
+
+
+    </div>
+
+    <a-scene mindar-face embedded color-space="sRGB" renderer="colorManagement: true, physicallyCorrectLights" 
+    vr-mode-ui="enabled: false"  device-orientation-permission-ui="enabled: false" maxTrack="5">
+
+    <a-asset-item id="headModel" src="./headOccluder.glb"></a-asset-item>
+    <a-asset-item id="goggles" src="./steampunk_goggles/scene.gltf"></a-asset-item>
+    <a-asset-item id="hat" src="./cowboy_hat/scene.gltf"></a-asset-item>
+    <a-asset-item id="bandana" src="./bandana_mask/scene.gltf"></a-asset-item>
+    <a-asset-item id="oniMask" src="./oni_mask/scene.gltf"></a-asset-item>
+    <a-asset-item id="subMask" src="./diver_helmet/scene.gltf"></a-asset-item>
+    
+    <a-camera active="false" position="0 0 0" look-controls="enabled: false" wasd-controls="enabled: false"></a-camera>
+
+    <a-entity mindar-face-target="anchorIndex: 168">
+	      <a-gltf-model mindar-face-occluder position="0 -0.3 0.15"rotation="0 0 0" scale="0.065 0.065 0.065" src="#headModel"></a-gltf-model>
+    </a-entity>
+
+      <a-entity mindar-face-target="anchorIndex: 168">
+	      <a-gltf-model class="cowboy" rotation="0 -0 0" position="0 0 0" scale="0.002 0.002 0.002" src="#goggles" class="glasses1-entity"></a-gltf-model>
+      </a-entity>
+
+
+      <a-entity  mindar-face-target="anchorIndex: 10">
+	      <a-gltf-model class="cowboy"  rotation="0 -0 0" position="0 -2.25 -3.25" scale="0.8 0.8 0.8" src="#hat" class="glasses1-entity"></a-gltf-model>
+      </a-entity>
+
+      <a-entity  mindar-face-target="anchorIndex: 12">
+	      <a-gltf-model class="cowboy"  rotation="0 -0 0" position="0 -0.25 -0.6" scale="1 1 1" src="#bandana" class="glasses1-entity"></a-gltf-model>
+      </a-entity>
+
+      <a-entity  mindar-face-target="anchorIndex: 6">
+	      <a-gltf-model class="oni" rotation="0 -0 0" position="0 -0.2 -0.4" scale="0.006 0.006 0.006" src="#oniMask" class="glasses1-entity"></a-gltf-model>
+      </a-entity>
+
+      <a-entity  mindar-face-target="anchorIndex: 6">
+	      <a-gltf-model class="sub" rotation="0 90 0" position="0 -0 -0.65" scale="1.4 1.4 1.4" src="#subMask" class="glasses1-entity"></a-gltf-model>
+      </a-entity>
+
+      
+
+    </a-scene>
+
+    <script>
+      const scene = document.querySelector("a-scene");
+
+        const cowboy = document.getElementsByClassName("cowboy")
+        const oni = document.getElementsByClassName("oni")
+        const sub = document.getElementsByClassName("sub")
+        
+        for (let el of cowboy) {
+          el.setAttribute("visible", true)
+        }
+
+        for (let el of oni) {
+          el.setAttribute("visible", false)
+        }
+
+        for (let el of sub) {
+          el.setAttribute("visible", false)
+        }
+
+      var state= "cowboy"
+
+      document.getElementById("cowboyBtn").addEventListener("click", function(){
+        state = "cowboy"
+        console.log(state)
+        document.getElementById("cowboyBtn").classList.add("selected")
+        document.getElementById("oniBtn").classList.remove("selected")
+        document.getElementById("subBtn").classList.remove("selected") 
+              
+        for (let el of cowboy) {
+          el.setAttribute("visible", true)
+        }
+
+        for (let el of oni) {
+          el.setAttribute("visible", false)
+        }
+        
+        for (let el of sub) {
+          el.setAttribute("visible", false)
+        }
+      })
+
+      document.getElementById("oniBtn").addEventListener("click", function(){
+        state = "oni"
+        console.log(state)
+
+
+        document.getElementById("cowboyBtn").classList.remove("selected")
+        document.getElementById("oniBtn").classList.add("selected")
+        document.getElementById("subBtn").classList.remove("selected") 
+
+        for (let el of cowboy) {
+          el.setAttribute("visible", false)
+        }
+
+        for (let el of oni) {
+          el.setAttribute("visible", true)
+        }
+
+        for (let el of sub) {
+          el.setAttribute("visible", false)
+        }
+      })
+
+      document.getElementById("subBtn").addEventListener("click", function(){
+        state = "sub"
+        console.log(state)
+
+
+        document.getElementById("cowboyBtn").classList.remove("selected")
+        document.getElementById("oniBtn").classList.remove("selected")
+        document.getElementById("subBtn").classList.add("selected") 
+
+        for (let el of cowboy) {
+          el.setAttribute("visible", false)
+        }
+
+        for (let el of oni) {
+          el.setAttribute("visible", false)
+        }
+
+        for (let el of sub) {
+          el.setAttribute("visible", true)
+        }
+      })
+
+
+
+
+
+      // create entity
+      for(i=0;i<56;i++){
+
+        const entity = document.createElement("a-entity");
+        entity.setAttribute("mindar-face-target", {anchorIndex:i})
+        entity.setAttribute("geometry", {primitive: "sphere", radius:0.005})
+        scene.appendChild(entity);
+      }
+
+
+    </script>
+  </body>
+</html>
