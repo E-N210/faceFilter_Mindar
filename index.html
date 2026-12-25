@@ -98,7 +98,7 @@ button.selected{
     </div>
 
     <a-scene mindar-face embedded color-space="sRGB" renderer="colorManagement: true, physicallyCorrectLights" 
-    vr-mode-ui="enabled: false"  device-orientation-permission-ui="enabled: false" maxTrack="5">
+    vr-mode-ui="enabled: false"  device-orientation-permission-ui="enabled: false" maxTrack="2">
 
     <a-asset-item id="headModel" src="./headOccluder.glb"></a-asset-item>
     <a-asset-item id="goggles" src="./steampunk_goggles/scene.gltf"></a-asset-item>
@@ -114,24 +114,24 @@ button.selected{
     </a-entity>
 
       <a-entity mindar-face-target="anchorIndex: 168">
-	      <a-gltf-model class="cowboy" rotation="0 -0 0" position="0 0 0" scale="0.002 0.002 0.002" src="#goggles" class="glasses1-entity"></a-gltf-model>
+	      <a-gltf-model class="cowboy" rotation="0 -0 0" position="0 0 0" scale="0.002 0.002 0.002" src="#goggles" ></a-gltf-model>
       </a-entity>
 
 
       <a-entity  mindar-face-target="anchorIndex: 10">
-	      <a-gltf-model class="cowboy"  rotation="0 -0 0" position="0 -2.25 -3.25" scale="0.8 0.8 0.8" src="#hat" class="glasses1-entity"></a-gltf-model>
+	      <a-gltf-model class="cowboy"  rotation="0 -0 0" position="0 -2.25 -3.25" scale="0.8 0.8 0.8" src="#hat" ></a-gltf-model>
       </a-entity>
 
       <a-entity  mindar-face-target="anchorIndex: 12">
-	      <a-gltf-model class="cowboy"  rotation="0 -0 0" position="0 -0.25 -0.6" scale="1 1 1" src="#bandana" class="glasses1-entity"></a-gltf-model>
+	      <a-gltf-model class="cowboy"  rotation="0 -0 0" position="0 -0.25 -0.6" scale="1 1 1" src="#bandana" ></a-gltf-model>
       </a-entity>
 
       <a-entity  mindar-face-target="anchorIndex: 6">
-	      <a-gltf-model class="oni" rotation="0 -0 0" position="0 -0.2 -0.4" scale="0.006 0.006 0.006" src="#oniMask" class="glasses1-entity"></a-gltf-model>
+	      <a-gltf-model class="oni" rotation="0 -0 0" position="0 -0.2 -0.4" scale="0.006 0.006 0.006" src="#oniMask"></a-gltf-model>
       </a-entity>
 
       <a-entity  mindar-face-target="anchorIndex: 6">
-	      <a-gltf-model class="sub" rotation="0 90 0" position="0 -0 -0.65" scale="1.4 1.4 1.4" src="#subMask" class="glasses1-entity"></a-gltf-model>
+	      <a-gltf-model class="sub" rotation="0 90 0" position="0 -0 -0.65" scale="1.4 1.4 1.4" src="#subMask" ></a-gltf-model>
       </a-entity>
 
       
@@ -228,13 +228,13 @@ button.selected{
 
 
       // create entity
-      for(i=0;i<56;i++){
+     // for(i=0;i<56;i++){
 
-        const entity = document.createElement("a-entity");
-        entity.setAttribute("mindar-face-target", {anchorIndex:i})
-        entity.setAttribute("geometry", {primitive: "sphere", radius:0.005})
-        scene.appendChild(entity);
-      }
+      //  const entity = document.createElement("a-entity");
+      //  entity.setAttribute("mindar-face-target", {anchorIndex:i})
+      //  entity.setAttribute("geometry", {primitive: "sphere", radius:0.005})
+      //  scene.appendChild(entity);
+      //}
 
 
     </script>
